@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RBI FREE-AI Digest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#F4F6F9; --card:#FFFFFF; --sunk:#EAEEF4;
+  --ink:#141C27; --ink-2:#3D4A5C; --ink-3:#6B7789;
+  --rule:#D5DCE6; --rule-2:#E7ECF3;
+  --indigo:#1F3A6E; --indigo-soft:#E5EAF4;
+  --teal:#0F5D54; --teal-soft:#DFEDEA;
+  --gold:#8A6410; --gold-soft:#F5EBD6;
+  --shadow:0 1px 2px rgba(20,28,39,.06), 0 8px 24px -16px rgba(20,28,39,.35);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0C1219; --card:#131C26; --sunk:#0F1720;
+    --ink:#E4EAF2; --ink-2:#AAB6C6; --ink-3:#7C8899;
+    --rule:#26323F; --rule-2:#1C2731;
+    --indigo:#8FAEE4; --indigo-soft:#182741;
+    --teal:#6FC9B9; --teal-soft:#0F2A28;
+    --gold:#D9AE56; --gold-soft:#2B2213;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -18px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0C1219; --card:#131C26; --sunk:#0F1720;
+  --ink:#E4EAF2; --ink-2:#AAB6C6; --ink-3:#7C8899;
+  --rule:#26323F; --rule-2:#1C2731;
+  --indigo:#8FAEE4; --indigo-soft:#182741;
+  --teal:#6FC9B9; --teal-soft:#0F2A28;
+  --gold:#D9AE56; --gold-soft:#2B2213;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -18px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 96px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;text-wrap:balance;margin:0}
+a{color:var(--indigo)}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+
+/* ---------- masthead ---------- */
+.mast{border-bottom:1px solid var(--rule);background:var(--card)}
+.mast .wrap{padding-top:40px;padding-bottom:28px}
+.eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:0 0 14px}
+h1{font-size:clamp(34px,5.2vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.015em}
+.dek{margin:14px 0 0;max-width:62ch;color:var(--ink-2);font-size:17px}
+.mast-meta{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:22px;align-items:center}
+.tag{font-size:12px;padding:4px 10px;border:1px solid var(--rule);border-radius:2px;color:var(--ink-2);background:var(--sunk);white-space:nowrap}
+.tag.warn{border-color:var(--gold);color:var(--gold);background:var(--gold-soft);font-weight:600}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;gap:0;overflow-x:auto;padding:0 24px}
+.nav a{
+  flex:0 0 auto;padding:12px 14px;font-size:13px;font-weight:500;color:var(--ink-2);
+  text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;
+}
+.nav a:hover{color:var(--ink);border-bottom-color:var(--rule)}
+
+/* ---------- sections ---------- */
+section{padding-top:56px;scroll-margin-top:56px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:24px}
+.sec-head h2{font-size:25px;font-weight:600;letter-spacing:-.01em}
+.sec-head .note{font-size:12.5px;color:var(--ink-3);margin-left:auto;text-align:right}
+.lede{max-width:66ch;color:var(--ink-2);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:3px;box-shadow:var(--shadow)}
+
+/* ---------- cite block ---------- */
+.cite{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:18px 20px;margin-top:26px;background:var(--sunk);border:1px solid var(--rule);border-left:3px solid var(--gold);border-radius:2px}
+.cite p{margin:0;font-size:14px;line-height:1.5}
+.cite .lab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:6px}
+
+/* ---------- buttons ---------- */
+.btn{
+  font:inherit;font-size:12px;font-weight:500;color:var(--ink-2);background:var(--card);
+  border:1px solid var(--rule);border-radius:2px;padding:6px 11px;cursor:pointer;white-space:nowrap;
+  transition:background .12s ease,color .12s ease,border-color .12s ease;
+}
+.btn:hover{color:var(--ink);border-color:var(--ink-3)}
+.btn:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+.btn.done{color:var(--teal);border-color:var(--teal)}
+
+/* ---------- sutras ---------- */
+.sutras{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.sutra{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:start;padding:16px 18px;background:var(--card)}
+.sutra .n{font-family:"Source Serif 4",serif;font-size:26px;line-height:1;color:var(--ink-3);font-weight:600;font-variant-numeric:tabular-nums}
+.sutra h3{font-size:16.5px;font-weight:600;letter-spacing:-.005em}
+.sutra q{display:block;margin-top:5px;color:var(--ink-2);font-size:14.5px;font-style:italic}
+.sutra q:before,.sutra q:after{content:'"'}
+
+/* ---------- pillars ---------- */
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pillar{padding:20px;border-radius:3px;border:1px solid var(--rule);background:var(--card)}
+.pillar.innov{border-top:3px solid var(--teal)}
+.pillar.risk{border-top:3px solid var(--indigo)}
+.pillar h3{font-size:18px;font-weight:600;margin-bottom:4px}
+.pillar .sub{font-size:12.5px;color:var(--ink-3);margin-bottom:14px}
+.pillar ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.pillar li{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:14px;align-items:baseline}
+.range{font-family:"IBM Plex Mono",monospace;font-size:11.5px;padding:2px 6px;border-radius:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.innov .range{background:var(--teal-soft);color:var(--teal)}
+.risk .range{background:var(--indigo-soft);color:var(--indigo)}
+
+/* ---------- recs ---------- */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.search{flex:1 1 220px;min-width:180px;font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--rule);border-radius:2px;background:var(--card);color:var(--ink)}
+.search:focus-visible{outline:2px solid var(--indigo);outline-offset:1px}
+.chip{font:inherit;font-size:12.5px;padding:6px 12px;border:1px solid var(--rule);background:var(--card);color:var(--ink-2);border-radius:2px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+thead th{
+  text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+  font-weight:600;padding:11px 14px;border-bottom:1px solid var(--rule);background:var(--sunk);
+}
+tbody td{padding:13px 14px;border-bottom:1px solid var(--rule-2);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr.hide{display:none}
+td.num{font-family:"IBM Plex Mono",monospace;color:var(--ink-3);font-variant-numeric:tabular-nums;width:38px}
+td.rec strong{display:block;font-size:14.5px;font-weight:600;margin-bottom:3px}
+td.rec span{color:var(--ink-2);font-size:13.5px}
+td.who{white-space:nowrap;font-size:13px;color:var(--ink-2);width:150px}
+td.pg{font-family:"IBM Plex Mono",monospace;color:var(--ink-3);font-variant-numeric:tabular-nums;width:52px}
+.badge{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 7px;border-radius:2px;white-space:nowrap}
+.badge.short{background:var(--gold-soft);color:var(--gold)}
+.badge.med{background:var(--sunk);color:var(--ink-3)}
+.rowmark{width:3px;padding:0!important}
+tr[data-frame="innov"] .rowmark{background:var(--teal)}
+tr[data-frame="risk"] .rowmark{background:var(--indigo)}
+.count{font-size:12.5px;color:var(--ink-3);margin-top:10px}
+
+/* ---------- numbers ---------- */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.fig{background:var(--card);padding:16px 16px 15px}
+.fig b{display:block;font-family:"Source Serif 4",serif;font-size:31px;line-height:1;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fig span{display:block;margin-top:7px;font-size:12.5px;color:var(--ink-2);line-height:1.4}
+.fig em{display:block;margin-top:6px;font-style:normal;font-size:11px;color:var(--ink-3);font-family:"IBM Plex Mono",monospace}
+.fig.lead b{color:var(--indigo)}
+
+/* ---------- quotes ---------- */
+.quotes{display:grid;gap:14px}
+.quote{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--indigo);border-radius:2px}
+.quote blockquote{margin:0;font-family:"Source Serif 4",serif;font-size:17.5px;line-height:1.45}
+.quote .src{margin-top:9px;font-size:12px;color:var(--ink-3);font-family:"IBM Plex Mono",monospace}
+
+/* ---------- annexures / gaps ---------- */
+.stack{display:grid;gap:14px}
+.item{padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-radius:3px}
+.item h3{font-size:16px;font-weight:600;margin-bottom:7px}
+.item h3 .pg{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-3);font-weight:400;margin-left:8px}
+.item p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.item ul{margin:9px 0 0;padding-left:18px;font-size:14px;color:var(--ink-2)}
+.item li{margin-bottom:4px}
+.gap{border-left:3px solid var(--gold)}
+
+/* ---------- footer ---------- */
+footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3)}
+footer p{margin:0 0 8px;max-width:72ch}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);
+  background:var(--ink);color:var(--paper);font-size:13px;padding:9px 16px;border-radius:2px;
+  opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:90;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:760px){
+  .pillars{grid-template-columns:1fr}
+  .cite{grid-template-columns:1fr}
+  .quote{grid-template-columns:1fr}
+  .sutra{grid-template-columns:32px 1fr;gap:12px}
+  .sutra .btn{grid-column:2}
+}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+<p class="eyebrow">Reserve Bank of India &middot; Committee Report &middot; August 2025</p>
+<h1>FREE-AI, digested</h1>
+<p class="dek">The Framework for Responsible and Ethical Enablement of Artificial Intelligence, in the form you actually need it: seven sutras verbatim, all twenty-six recommendations with their owners and deadlines, RBI&rsquo;s own survey numbers, and a page citation on everything.</p>
+<div class="mast-meta">
+<span class="tag">103 pages</span>
+<span class="tag">Submitted 13 Aug 2025</span>
+<span class="tag">Chair: Dr. Pushpak Bhattacharyya</span>
+<span class="tag">7 Sutras &rarr; 6 Pillars &rarr; 26 Recommendations</span>
+<span class="tag warn">Recommendations &mdash; not regulation</span>
+</div>
+<div class="cite"><div><p class="lab">Citation</p><p>Report of the Committee — Framework for Responsible and Ethical Enablement of Artificial Intelligence in the Financial Sector (FREE-AI), Reserve Bank of India, August 2025.</p></div>
+<button class="btn" data-copy="Report of the Committee — Framework for Responsible and Ethical Enablement of Artificial Intelligence in the Financial Sector (FREE-AI), Reserve Bank of India, August 2025.">Copy citation</button></div>
+</div></header>
+<nav class="nav"><div class="wrap">
+<a href="#frame">The frame</a>
+<a href="#sutras">7 Sutras</a>
+<a href="#pillars">6 Pillars</a>
+<a href="#recs">26 Recommendations</a>
+<a href="#numbers">RBI&rsquo;s numbers</a>
+<a href="#quotes">Quotable lines</a>
+<a href="#annexures">Annexures</a>
+<a href="#gaps">What it doesn&rsquo;t do</a>
+</div></nav>
+<main class="wrap">
+<section id="frame"><div class="sec-head"><h2>Read this first</h2><p class="note">Chapter 4 &middot; pp.34&ndash;67</p></div>
+<p class="lede">This is a committee&rsquo;s report to the Governor, not a circular. It creates no obligation on any regulated entity. Four things on its own face settle that: it arrives under a Letter of Transmittal; every recommendation carries an <em>action owner</em> and a horizon; Recommendation 6 asks RBI to <em>issue</em> consolidated AI Guidance; and Annexure IV proposes amendments to seven existing Master Directions as the route to making any of it binding.</p>
+<div class="stack">
+<div class="item"><h3>How to phrase it in public</h3><p>&ldquo;The RBI-constituted FREE-AI Committee recommended&hellip;&rdquo; &mdash; never &ldquo;RBI requires&rdquo; or &ldquo;under FREE-AI, banks must.&rdquo; The report&rsquo;s own drafting uses &ldquo;REs <em>must</em>&rdquo; inside several recommendations; that is the committee&rsquo;s register, not a mandate.</p></div>
+<div class="item"><h3>The structural point most summaries miss</h3><p>The six pillars are <em>two sub-frameworks of three</em>, and that split is the report&rsquo;s argument, not a layout choice. Roughly half of FREE-AI is a spending-and-sandbox agenda &mdash; a ₹5,000 crore corpus, an innovation sandbox, indigenous sector models, AI plus DPI. Describing FREE-AI as six governance pillars misses half the document.</p></div>
+</div></section>
+<section id="sutras"><div class="sec-head"><h2>The 7 Sutras</h2><p class="note">&sect;4.3, pp.36&ndash;38 &middot; summary table p.68</p></div>
+<p class="lede"><em>Sutra</em> is Sanskrit for &ldquo;thread&rdquo; &mdash; the report&rsquo;s own image is that these run through the AI lifecycle rather than sitting above it. The italicised line under each is the committee&rsquo;s one-line rule, quoted exactly.</p>
+<div class="sutras">
+<div class="sutra"><div class="n">1</div><div><h3>Trust is the Foundation</h3><q>Trust is non-negotiable and should remain uncompromised</q></div><button class="btn" data-copy="Trust is the Foundation: Trust is non-negotiable and should remain uncompromised (FREE-AI Committee Report, RBI, August 2025, p.36)" aria-label="Copy sutra 1">Copy</button></div>
+<div class="sutra"><div class="n">2</div><div><h3>People First</h3><q>AI should augment human decision-making but defer to human judgment and citizen interest</q></div><button class="btn" data-copy="People First: AI should augment human decision-making but defer to human judgment and citizen interest (FREE-AI Committee Report, RBI, August 2025, p.36)" aria-label="Copy sutra 2">Copy</button></div>
+<div class="sutra"><div class="n">3</div><div><h3>Innovation over Restraint</h3><q>Foster responsible innovation with purpose</q></div><button class="btn" data-copy="Innovation over Restraint: Foster responsible innovation with purpose (FREE-AI Committee Report, RBI, August 2025, p.36)" aria-label="Copy sutra 3">Copy</button></div>
+<div class="sutra"><div class="n">4</div><div><h3>Fairness and Equity</h3><q>AI outcomes should be fair and non-discriminatory</q></div><button class="btn" data-copy="Fairness and Equity: AI outcomes should be fair and non-discriminatory (FREE-AI Committee Report, RBI, August 2025, p.36)" aria-label="Copy sutra 4">Copy</button></div>
+<div class="sutra"><div class="n">5</div><div><h3>Accountability</h3><q>Accountability rests with the entities deploying AI</q></div><button class="btn" data-copy="Accountability: Accountability rests with the entities deploying AI (FREE-AI Committee Report, RBI, August 2025, p.37)" aria-label="Copy sutra 5">Copy</button></div>
+<div class="sutra"><div class="n">6</div><div><h3>Understandable by Design</h3><q>Ensure explainability for trust</q></div><button class="btn" data-copy="Understandable by Design: Ensure explainability for trust (FREE-AI Committee Report, RBI, August 2025, p.37)" aria-label="Copy sutra 6">Copy</button></div>
+<div class="sutra"><div class="n">7</div><div><h3>Safety, Resilience, and Sustainability</h3><q>AI systems should be secure, resilient and energy efficient</q></div><button class="btn" data-copy="Safety, Resilience, and Sustainability: AI systems should be secure, resilient and energy efficient (FREE-AI Committee Report, RBI, August 2025, p.37)" aria-label="Copy sutra 7">Copy</button></div>
+</div></section>
+<section id="pillars"><div class="sec-head"><h2>The 6 Pillars</h2><p class="note">&sect;4.4.3&ndash;4.4.4, pp.39&ndash;40</p></div>
+<div class="pillars">
+<div class="pillar innov"><h3>Innovation Enablement</h3><p class="sub">Unlock the potential &mdash; enable opportunities, remove barriers, accelerate adoption</p><ul><li><span class="range">Recs 1&ndash;5</span><span><strong>Infrastructure</strong> &mdash; building what AI innovation needs</span></li><li><span class="range">Recs 6&ndash;9</span><span><strong>Policy</strong> &mdash; agile, adaptive regulatory architecture</span></li><li><span class="range">Recs 10&ndash;13</span><span><strong>Capacity</strong> &mdash; human skill and institutional capability</span></li></ul></div>
+<div class="pillar risk"><h3>Risk Mitigation</h3><p class="sub">Mitigate the risks of integrating AI into the financial sector</p><ul><li><span class="range">Recs 14&ndash;17</span><span><strong>Governance</strong> &mdash; structures for AI-based decisions and actions</span></li><li><span class="range">Recs 18&ndash;22</span><span><strong>Protection</strong> &mdash; safeguards against harm</span></li><li><span class="range">Recs 23&ndash;26</span><span><strong>Assurance</strong> &mdash; continuous validation and oversight</span></li></ul></div>
+</div></section>
+<section id="recs"><div class="sec-head"><h2>The 26 Recommendations</h2><p class="note">&sect;4.4, pp.41&ndash;67 &middot; summary pp.68&ndash;74</p></div>
+<p class="lede">Every recommendation names who should act and by when. Only five are marked short term &mdash; 1, 2, 9, 23 and 25. Filter, search, then copy any row as a citation.</p>
+<div class="controls">
+<input id="q" class="search" type="search" placeholder="Search recommendations, owners, wording…" aria-label="Search recommendations">
+<button class="chip" data-filter="all" aria-pressed="true">All 26</button>
+<button class="chip" data-filter="innov" aria-pressed="false">Innovation</button>
+<button class="chip" data-filter="risk" aria-pressed="false">Risk</button>
+<button class="chip" data-filter="short" aria-pressed="false">Short term only</button>
+</div>
+<div class="tablewrap"><table><thead><tr><th class="rowmark" aria-hidden="true"></th><th>#</th><th>Recommendation</th><th>Acts on it</th><th>Horizon</th><th>p.</th><th><span class="sr">Copy</span></th></tr></thead><tbody>
+<tr data-frame="innov" data-horizon="short" data-blob="financial sector data infrastructure high-quality sector data infrastructure built as digital public infrastructure; may integrate with ai kosh under the indiaai mission. regulators + govt infrastructure short">
+<td class="rowmark"></td>
+<td class="num">1</td>
+<td class="rec"><strong>Financial Sector Data Infrastructure</strong><span>High-quality sector data infrastructure built as digital public infrastructure; may integrate with AI Kosh under the IndiaAI Mission.</span></td>
+<td class="who">Regulators + Govt<br><span style="color:var(--ink-3);font-size:11.5px">Infrastructure</span></td>
+<td><span class="badge short">Short</span></td>
+<td class="pg">41</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 1 — Financial Sector Data Infrastructure: High-quality sector data infrastructure built as digital public infrastructure; may integrate with AI Kosh under the IndiaAI Mission. (RBI FREE-AI Committee Report, August 2025, p.41)" aria-label="Copy recommendation 1">Copy</button></td>
+</tr>
+<tr data-frame="innov" data-horizon="short" data-blob="ai innovation sandbox a secure, controlled environment for res, rbi, fintechs and innovators to build ai solutions; other financial-sector regulators to collaborate. regulators, meity, fsrs infrastructure short">
+<td class="rowmark"></td>
+<td class="num">2</td>
+<td class="rec"><strong>AI Innovation Sandbox</strong><span>A secure, controlled environment for REs, RBI, FinTechs and innovators to build AI solutions; other financial-sector regulators to collaborate.</span></td>
+<td class="who">Regulators, MeitY, FSRs<br><span style="color:var(--ink-3);font-size:11.5px">Infrastructure</span></td>
+<td><span class="badge short">Short</span></td>
+<td class="pg">42</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 2 — AI Innovation Sandbox: A secure, controlled environment for REs, RBI, FinTechs and innovators to build AI solutions; other financial-sector regulators to collaborate. (RBI FREE-AI Committee Report, August 2025, p.42)" aria-label="Copy recommendation 2">Copy</button></td>
+</tr>
+<tr data-frame="innov" data-horizon="medium" data-blob="incentives and funding support incentive structures for smaller entities; an indicative ₹5,000 crore corpus for shared data and compute, plus ₹1,000 crore a year for five years. rbi + govt infrastructure medium">
+<td class="rowmark"></td>
+<td class="num">3</td>
+<td class="rec"><strong>Incentives and Funding Support</strong><span>Incentive structures for smaller entities; an indicative ₹5,000 crore corpus for shared data and compute, plus ₹1,000 crore a year for five years.</span></td>
+<td class="who">RBI + Govt<br><span style="color:var(--ink-3);font-size:11.5px">Infrastructure</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">44</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 3 — Incentives and Funding Support: Incentive structures for smaller entities; an indicative ₹5,000 crore corpus for shared data and compute, plus ₹1,000 crore a year for five years. (RBI FREE-AI Committee Report, August 2025, p.44)" aria-label="Copy recommendation 3">Copy</button></td>
+</tr>
+<tr data-frame="innov" data-horizon="medium" data-blob="indigenous financial sector specific ai models llms, slms or non-llm models tailored to the financial sector and offered as a public good. regulators, sros, industry infrastructure medium">
+<td class="rowmark"></td>
+<td class="num">4</td>
+<td class="rec"><strong>Indigenous Financial Sector Specific AI Models</strong><span>LLMs, SLMs or non-LLM models tailored to the financial sector and offered as a public good.</span></td>
+<td class="who">Regulators, SROs, Industry<br><span style="color:var(--ink-3);font-size:11.5px">Infrastructure</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">45</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 4 — Indigenous Financial Sector Specific AI Models: LLMs, SLMs or non-LLM models tailored to the financial sector and offered as a public good. (RBI FREE-AI Committee Report, August 2025, p.45)" aria-label="Copy recommendation 4">Copy</button></td>
+</tr>
+<tr data-frame="innov" data-horizon="medium" data-blob="integrating ai with dpi an enabling framework to combine ai with india's digital public infrastructure for inclusive delivery at scale. regulators infrastructure medium">
+<td class="rowmark"></td>
+<td class="num">5</td>
+<td class="rec"><strong>Integrating AI with DPI</strong><span>An enabling framework to combine AI with India's Digital Public Infrastructure for inclusive delivery at scale.</span></td>
+<td class="who">Regulators<br><span style="color:var(--ink-3);font-size:11.5px">Infrastructure</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">45</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 5 — Integrating AI with DPI: An enabling framework to combine AI with India's Digital Public Infrastructure for inclusive delivery at scale. (RBI FREE-AI Committee Report, August 2025, p.45)" aria-label="Copy recommendation 5">Copy</button></td>
+</tr>
+<tr data-frame="innov" data-horizon="medium" data-blob="adaptive and enabling policies periodic review of existing policy and law; a sector ai policy framework anchored in the 7 sutras; rbi may issue consolidated ai guidance as a single reference point. rbi policy medium">
+<td class="rowmark"></td>
+<td class="num">6</td>
+<td class="rec"><strong>Adaptive and Enabling Policies</strong><span>Periodic review of existing policy and law; a sector AI policy framework anchored in the 7 Sutras; RBI may issue consolidated AI Guidance as a single reference point.</span></td>
+<td class="who">RBI<br><span style="color:var(--ink-3);font-size:11.5px">Policy</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">47</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 6 — Adaptive and Enabling Policies: Periodic review of existing policy and law; a sector AI policy framework anchored in the 7 Sutras; RBI may issue consolidated AI Guidance as a single reference point. (RBI FREE-AI Committee Report, August 2025, p.47)" aria-label="Copy recommendation 6">Copy</button></td>
+</tr>
+<tr data-frame="innov" data-horizon="medium" data-blob="enabling ai-based affirmative action encourage ai-driven inclusion of the underserved by lowering compliance expectations as far as possible, without compromising basic safeguards. regulators policy medium">
+<td class="rowmark"></td>
+<td class="num">7</td>
+<td class="rec"><strong>Enabling AI-Based Affirmative Action</strong><span>Encourage AI-driven inclusion of the underserved by lowering compliance expectations as far as possible, without compromising basic safeguards.</span></td>
+<td class="who">Regulators<br><span style="color:var(--ink-3);font-size:11.5px">Policy</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">48</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 7 — Enabling AI-Based Affirmative Action: Encourage AI-driven inclusion of the underserved by lowering compliance expectations as far as possible, without compromising basic safeguards. (RBI FREE-AI Committee Report, August 2025, p.48)" aria-label="Copy recommendation 7">Copy</button></td>
+</tr>
+<tr data-frame="innov" data-horizon="medium" data-blob="ai liability framework a graded liability framework. res stay fully liable to customers, but supervisors take an accommodative stance where safety mechanisms were followed — limited to first-time aberrations. regulators policy medium">
+<td class="rowmark"></td>
+<td class="num">8</td>
+<td class="rec"><strong>AI Liability Framework</strong><span>A graded liability framework. REs stay fully liable to customers, but supervisors take an accommodative stance where safety mechanisms were followed — limited to first-time aberrations.</span></td>
+<td class="who">Regulators<br><span style="color:var(--ink-3);font-size:11.5px">Policy</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">49</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 8 — AI Liability Framework: A graded liability framework. REs stay fully liable to customers, but supervisors take an accommodative stance where safety mechanisms were followed — limited to first-time aberrations. (RBI FREE-AI Committee Report, August 2025, p.49)" aria-label="Copy recommendation 8">Copy</button></td>
+</tr>
+<tr data-frame="innov" data-horizon="short" data-blob="ai institutional framework a permanent multi-stakeholder ai standing committee under rbi (five years, with a sunset clause), plus a sector institution hub-and-spoked to the national ai safety institute. regulators, rbi policy short">
+<td class="rowmark"></td>
+<td class="num">9</td>
+<td class="rec"><strong>AI Institutional Framework</strong><span>A permanent multi-stakeholder AI Standing Committee under RBI (five years, with a sunset clause), plus a sector institution hub-and-spoked to the national AI Safety Institute.</span></td>
+<td class="who">Regulators, RBI<br><span style="color:var(--ink-3);font-size:11.5px">Policy</span></td>
+<td><span class="badge short">Short</span></td>
+<td class="pg">50</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 9 — AI Institutional Framework: A permanent multi-stakeholder AI Standing Committee under RBI (five years, with a sunset clause), plus a sector institution hub-and-spoked to the national AI Safety Institute. (RBI FREE-AI Committee Report, August 2025, p.50)" aria-label="Copy recommendation 9">Copy</button></td>
+</tr>
+<tr data-frame="innov" data-horizon="medium" data-blob="capacity building within res ai capacity and governance competence for the board and c-suite, plus continuous training, upskilling and reskilling across the workforce. res capacity medium">
+<td class="rowmark"></td>
+<td class="num">10</td>
+<td class="rec"><strong>Capacity Building within REs</strong><span>AI capacity and governance competence for the Board and C-suite, plus continuous training, upskilling and reskilling across the workforce.</span></td>
+<td class="who">REs<br><span style="color:var(--ink-3);font-size:11.5px">Capacity</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">51</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 10 — Capacity Building within REs: AI capacity and governance competence for the Board and C-suite, plus continuous training, upskilling and reskilling across the workforce. (RBI FREE-AI Committee Report, August 2025, p.51)" aria-label="Copy recommendation 10">Copy</button></td>
+</tr>
+<tr data-frame="innov" data-horizon="medium" data-blob="capacity building for regulators and supervisors training and institutional capacity so supervision keeps pace; rbi may establish a dedicated ai institute. rbi capacity medium">
+<td class="rowmark"></td>
+<td class="num">11</td>
+<td class="rec"><strong>Capacity Building for Regulators and Supervisors</strong><span>Training and institutional capacity so supervision keeps pace; RBI may establish a dedicated AI institute.</span></td>
+<td class="who">RBI<br><span style="color:var(--ink-3);font-size:11.5px">Capacity</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">52</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 11 — Capacity Building for Regulators and Supervisors: Training and institutional capacity so supervision keeps pace; RBI may establish a dedicated AI institute. (RBI FREE-AI Committee Report, August 2025, p.52)" aria-label="Copy recommendation 11">Copy</button></td>
+</tr>
+<tr data-frame="innov" data-horizon="medium" data-blob="framework for sharing best practices exchange of ai use cases, lessons learned and governance practice through bodies such as iba or sros. industry body / sro capacity medium">
+<td class="rowmark"></td>
+<td class="num">12</td>
+<td class="rec"><strong>Framework for Sharing Best Practices</strong><span>Exchange of AI use cases, lessons learned and governance practice through bodies such as IBA or SROs.</span></td>
+<td class="who">Industry body / SRO<br><span style="color:var(--ink-3);font-size:11.5px">Capacity</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">53</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 12 — Framework for Sharing Best Practices: Exchange of AI use cases, lessons learned and governance practice through bodies such as IBA or SROs. (RBI FREE-AI Committee Report, August 2025, p.53)" aria-label="Copy recommendation 12">Copy</button></td>
+</tr>
+<tr data-frame="innov" data-horizon="medium" data-blob="recognise and reward responsible ai innovation structured recognition programmes, especially for demonstrated social impact and ethics by design. regulators + industry capacity medium">
+<td class="rowmark"></td>
+<td class="num">13</td>
+<td class="rec"><strong>Recognise and Reward Responsible AI Innovation</strong><span>Structured recognition programmes, especially for demonstrated social impact and ethics by design.</span></td>
+<td class="who">Regulators + Industry<br><span style="color:var(--ink-3);font-size:11.5px">Capacity</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">53</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 13 — Recognise and Reward Responsible AI Innovation: Structured recognition programmes, especially for demonstrated social impact and ethics by design. (RBI FREE-AI Committee Report, August 2025, p.53)" aria-label="Copy recommendation 13">Copy</button></td>
+</tr>
+<tr data-frame="risk" data-horizon="medium" data-blob="board-approved ai policy covering governance structure, accountability, risk appetite, safeguards, auditability, consumer protection, disclosures, model lifecycle and liability. industry bodies to give smaller entities a template. outline at annexure v. res + industry governance medium">
+<td class="rowmark"></td>
+<td class="num">14</td>
+<td class="rec"><strong>Board-Approved AI Policy</strong><span>Covering governance structure, accountability, risk appetite, safeguards, auditability, consumer protection, disclosures, model lifecycle and liability. Industry bodies to give smaller entities a template. Outline at Annexure V.</span></td>
+<td class="who">REs + Industry<br><span style="color:var(--ink-3);font-size:11.5px">Governance</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">55</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 14 — Board-Approved AI Policy: Covering governance structure, accountability, risk appetite, safeguards, auditability, consumer protection, disclosures, model lifecycle and liability. Industry bodies to give smaller entities a template. Outline at Annexure V. (RBI FREE-AI Committee Report, August 2025, p.55)" aria-label="Copy recommendation 14">Copy</button></td>
+</tr>
+<tr data-frame="risk" data-horizon="medium" data-blob="data lifecycle governance controls and policies for collection, access, usage, retention and deletion of data for ai systems, dpdp-compliant across the lifecycle. res governance medium">
+<td class="rowmark"></td>
+<td class="num">15</td>
+<td class="rec"><strong>Data Lifecycle Governance</strong><span>Controls and policies for collection, access, usage, retention and deletion of data for AI systems, DPDP-compliant across the lifecycle.</span></td>
+<td class="who">REs<br><span style="color:var(--ink-3);font-size:11.5px">Governance</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">56</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 15 — Data Lifecycle Governance: Controls and policies for collection, access, usage, retention and deletion of data for AI systems, DPDP-compliant across the lifecycle. (RBI FREE-AI Committee Report, August 2025, p.56)" aria-label="Copy recommendation 15">Copy</button></td>
+</tr>
+<tr data-frame="risk" data-horizon="medium" data-blob="ai system governance framework full model lifecycle from design to decommissioning; documentation, validation, drift and degradation monitoring; strong governance before deploying autonomous ai, with human oversight for medium- and high-risk uses. res governance medium">
+<td class="rowmark"></td>
+<td class="num">16</td>
+<td class="rec"><strong>AI System Governance Framework</strong><span>Full model lifecycle from design to decommissioning; documentation, validation, drift and degradation monitoring; strong governance before deploying autonomous AI, with human oversight for medium- and high-risk uses.</span></td>
+<td class="who">REs<br><span style="color:var(--ink-3);font-size:11.5px">Governance</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">57</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 16 — AI System Governance Framework: Full model lifecycle from design to decommissioning; documentation, validation, drift and degradation monitoring; strong governance before deploying autonomous AI, with human oversight for medium- and high-risk uses. (RBI FREE-AI Committee Report, August 2025, p.57)" aria-label="Copy recommendation 16">Copy</button></td>
+</tr>
+<tr data-frame="risk" data-horizon="medium" data-blob="product approval process all ai-enabled products brought inside the institutional product approval framework, with ai-specific risk evaluations built into it. res governance medium">
+<td class="rowmark"></td>
+<td class="num">17</td>
+<td class="rec"><strong>Product Approval Process</strong><span>All AI-enabled products brought inside the institutional product approval framework, with AI-specific risk evaluations built into it.</span></td>
+<td class="who">REs<br><span style="color:var(--ink-3);font-size:11.5px">Governance</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">58</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 17 — Product Approval Process: All AI-enabled products brought inside the institutional product approval framework, with AI-specific risk evaluations built into it. (RBI FREE-AI Committee Report, August 2025, p.58)" aria-label="Copy recommendation 17">Copy</button></td>
+</tr>
+<tr data-frame="risk" data-horizon="medium" data-blob="consumer protection a board-approved consumer protection framework prioritising transparency, fairness and accessible recourse, plus ongoing consumer education. res protection medium">
+<td class="rowmark"></td>
+<td class="num">18</td>
+<td class="rec"><strong>Consumer Protection</strong><span>A board-approved consumer protection framework prioritising transparency, fairness and accessible recourse, plus ongoing consumer education.</span></td>
+<td class="who">REs<br><span style="color:var(--ink-3);font-size:11.5px">Protection</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">59</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 18 — Consumer Protection: A board-approved consumer protection framework prioritising transparency, fairness and accessible recourse, plus ongoing consumer education. (RBI FREE-AI Committee Report, August 2025, p.59)" aria-label="Copy recommendation 18">Copy</button></td>
+</tr>
+<tr data-frame="risk" data-horizon="medium" data-blob="cybersecurity measures identify ai-specific security risks and strengthen the cyber ecosystem; use ai itself for dynamic threat detection and response. res protection medium">
+<td class="rowmark"></td>
+<td class="num">19</td>
+<td class="rec"><strong>Cybersecurity Measures</strong><span>Identify AI-specific security risks and strengthen the cyber ecosystem; use AI itself for dynamic threat detection and response.</span></td>
+<td class="who">REs<br><span style="color:var(--ink-3);font-size:11.5px">Protection</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">59</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 19 — Cybersecurity Measures: Identify AI-specific security risks and strengthen the cyber ecosystem; use AI itself for dynamic threat detection and response. (RBI FREE-AI Committee Report, August 2025, p.59)" aria-label="Copy recommendation 19">Copy</button></td>
+</tr>
+<tr data-frame="risk" data-horizon="medium" data-blob="red teaming structured red teaming across the entire ai lifecycle, proportionate to assessed risk, plus trigger-based red teaming for evolving threats. res protection medium">
+<td class="rowmark"></td>
+<td class="num">20</td>
+<td class="rec"><strong>Red Teaming</strong><span>Structured red teaming across the entire AI lifecycle, proportionate to assessed risk, plus trigger-based red teaming for evolving threats.</span></td>
+<td class="who">REs<br><span style="color:var(--ink-3);font-size:11.5px">Protection</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">60</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 20 — Red Teaming: Structured red teaming across the entire AI lifecycle, proportionate to assessed risk, plus trigger-based red teaming for evolving threats. (RBI FREE-AI Committee Report, August 2025, p.60)" aria-label="Copy recommendation 20">Copy</button></td>
+</tr>
+<tr data-frame="risk" data-horizon="medium" data-blob="business continuity plan for ai systems extend bcp beyond system failure to ai model performance degradation, with fallback mechanisms tested through bcp drills. res protection medium">
+<td class="rowmark"></td>
+<td class="num">21</td>
+<td class="rec"><strong>Business Continuity Plan for AI Systems</strong><span>Extend BCP beyond system failure to AI model performance degradation, with fallback mechanisms tested through BCP drills.</span></td>
+<td class="who">REs<br><span style="color:var(--ink-3);font-size:11.5px">Protection</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">61</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 21 — Business Continuity Plan for AI Systems: Extend BCP beyond system failure to AI model performance degradation, with fallback mechanisms tested through BCP drills. (RBI FREE-AI Committee Report, August 2025, p.61)" aria-label="Copy recommendation 21">Copy</button></td>
+</tr>
+<tr data-frame="risk" data-horizon="medium" data-blob="ai incident reporting and sectoral risk intelligence a dedicated ai incident reporting framework, deliberately built with a tolerant, good-faith approach to encourage timely disclosure. form at annexure vi. res + regulators protection medium">
+<td class="rowmark"></td>
+<td class="num">22</td>
+<td class="rec"><strong>AI Incident Reporting and Sectoral Risk Intelligence</strong><span>A dedicated AI incident reporting framework, deliberately built with a tolerant, good-faith approach to encourage timely disclosure. Form at Annexure VI.</span></td>
+<td class="who">REs + Regulators<br><span style="color:var(--ink-3);font-size:11.5px">Protection</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">62</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 22 — AI Incident Reporting and Sectoral Risk Intelligence: A dedicated AI incident reporting framework, deliberately built with a tolerant, good-faith approach to encourage timely disclosure. Form at Annexure VI. (RBI FREE-AI Committee Report, August 2025, p.62)" aria-label="Copy recommendation 22">Copy</button></td>
+</tr>
+<tr data-frame="risk" data-horizon="short" data-blob="ai inventory and sector-wide repository an internal inventory of models, use cases, target groups, dependencies, risks and grievances, updated at least half-yearly and open to supervisory inspection; plus an anonymised sector-wide repository. regulators + res assurance short">
+<td class="rowmark"></td>
+<td class="num">23</td>
+<td class="rec"><strong>AI Inventory and Sector-Wide Repository</strong><span>An internal inventory of models, use cases, target groups, dependencies, risks and grievances, updated at least half-yearly and open to supervisory inspection; plus an anonymised sector-wide repository.</span></td>
+<td class="who">Regulators + REs<br><span style="color:var(--ink-3);font-size:11.5px">Assurance</span></td>
+<td><span class="badge short">Short</span></td>
+<td class="pg">64</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 23 — AI Inventory and Sector-Wide Repository: An internal inventory of models, use cases, target groups, dependencies, risks and grievances, updated at least half-yearly and open to supervisory inspection; plus an anonymised sector-wide repository. (RBI FREE-AI Committee Report, August 2025, p.64)" aria-label="Copy recommendation 23">Copy</button></td>
+</tr>
+<tr data-frame="risk" data-horizon="medium" data-blob="ai audit framework risk-based and board-approved: internal audits proportionate to risk, third-party audits for high-risk or complex use cases, framework reviewed at least biennially. supervisors + res assurance medium">
+<td class="rowmark"></td>
+<td class="num">24</td>
+<td class="rec"><strong>AI Audit Framework</strong><span>Risk-based and board-approved: internal audits proportionate to risk, third-party audits for high-risk or complex use cases, framework reviewed at least biennially.</span></td>
+<td class="who">Supervisors + REs<br><span style="color:var(--ink-3);font-size:11.5px">Assurance</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">65</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 24 — AI Audit Framework: Risk-based and board-approved: internal audits proportionate to risk, third-party audits for high-risk or complex use cases, framework reviewed at least biennially. (RBI FREE-AI Committee Report, August 2025, p.65)" aria-label="Copy recommendation 24">Copy</button></td>
+</tr>
+<tr data-frame="risk" data-horizon="short" data-blob="disclosures by res ai-related disclosures in annual reports and on websites; regulators to specify a disclosure framework for consistency across institutions. res + regulators assurance short">
+<td class="rowmark"></td>
+<td class="num">25</td>
+<td class="rec"><strong>Disclosures by REs</strong><span>AI-related disclosures in annual reports and on websites; regulators to specify a disclosure framework for consistency across institutions.</span></td>
+<td class="who">REs + Regulators<br><span style="color:var(--ink-3);font-size:11.5px">Assurance</span></td>
+<td><span class="badge short">Short</span></td>
+<td class="pg">66</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 25 — Disclosures by REs: AI-related disclosures in annual reports and on websites; regulators to specify a disclosure framework for consistency across institutions. (RBI FREE-AI Committee Report, August 2025, p.66)" aria-label="Copy recommendation 25">Copy</button></td>
+</tr>
+<tr data-frame="risk" data-horizon="medium" data-blob="ai toolkit an ai compliance toolkit to validate, benchmark and demonstrate compliance against fairness, transparency, accountability and robustness, maintained by a recognised sro or industry body. regulators + industry assurance medium">
+<td class="rowmark"></td>
+<td class="num">26</td>
+<td class="rec"><strong>AI Toolkit</strong><span>An AI Compliance Toolkit to validate, benchmark and demonstrate compliance against fairness, transparency, accountability and robustness, maintained by a recognised SRO or industry body.</span></td>
+<td class="who">Regulators + Industry<br><span style="color:var(--ink-3);font-size:11.5px">Assurance</span></td>
+<td><span class="badge med">Medium</span></td>
+<td class="pg">67</td>
+<td><button class="btn" data-copy="FREE-AI Recommendation 26 — AI Toolkit: An AI Compliance Toolkit to validate, benchmark and demonstrate compliance against fairness, transparency, accountability and robustness, maintained by a recognised SRO or industry body. (RBI FREE-AI Committee Report, August 2025, p.67)" aria-label="Copy recommendation 26">Copy</button></td>
+</tr>
+</tbody></table></div>
+<p class="count" id="count">Showing all 26 recommendations.</p>
+</section>
+<section id="numbers"><div class="sec-head"><h2>RBI&rsquo;s own numbers</h2><p class="note">&sect;3.3, pp.25&ndash;32</p></div>
+<p class="lede">Two surveys, January&ndash;May 2025. The Department of Supervision covered <strong>612 supervised entities</strong> representing close to 90% of sector asset size; the FinTech Department ran a deep survey of 76 entities and interviewed the CTOs or CDOs of 55 of them. These are the most citable India-specific AI-governance figures in existence, and they are the regulator&rsquo;s own.</p>
+<div class="figs">
+<div class="fig lead"><b>20.8%</b><span>of 612 supervised entities use or are developing AI — about 90% of sector asset size</span><em>p.25</em></div>
+<div class="fig"><b>1 in 3</b><span>respondents have any board-level framework for AI oversight</span><em>p.30</em></div>
+<div class="fig"><b>1 in 4</b><span>have a formal process for handling AI incidents or failures</span><em>p.30</em></div>
+<div class="fig"><b>18%</b><span>of AI-using entities maintain audit logs</span><em>p.31</em></div>
+<div class="fig"><b>21%</b><span>monitor for data or model drift</span><em>p.31</em></div>
+<div class="fig"><b>15%</b><span>use interpretation tools such as SHAP or LIME</span><em>p.31</em></div>
+<div class="fig"><b>14%</b><span>conduct regular audits — and 14% do real-time performance monitoring</span><em>p.31</em></div>
+<div class="fig"><b>10%</b><span>have bias mitigation protocols in place</span><em>p.31</em></div>
+<div class="fig"><b>67%</b><span>of the 76 deep-surveyed entities are exploring at least one GenAI use case, mostly experimental</span><em>p.27</em></div>
+<div class="fig"><b>583</b><span>AI applications in production or development; top uses are customer support 15.6%, credit underwriting 13.7%</span><em>p.27</em></div>
+</div>
+<div class="stack" style="margin-top:16px"><div class="item"><h3>The line that follows from all of it</h3><p>The distance between what FREE-AI recommends (Recs 14&ndash;26) and what RBI&rsquo;s own survey found entities actually do (pp.30&ndash;31) is a gap analysis evidenced entirely from one public document. Also on p.31: most entities have no dedicated policy for training AI models, handle the data lifecycle &ldquo;in a fragmented manner,&rdquo; and have no data lineage or traceability systems at all.</p></div></div>
+</section>
+<section id="quotes"><div class="sec-head"><h2>Quotable lines</h2><p class="note">Verbatim &middot; page-cited</p></div>
+<div class="quotes">
+<div class="quote"><div><blockquote>&ldquo;Accountability cannot be delegated to the model and underlying algorithm.&rdquo;</blockquote><p class="src">Sutra 5 — Accountability, p.37</p></div><button class="btn" data-copy="“Accountability cannot be delegated to the model and underlying algorithm.” — RBI FREE-AI Committee Report, August 2025, p.37">Copy</button></div>
+<div class="quote"><div><blockquote>&ldquo;Entities that deploy AI should be responsible and remain fully accountable for the decisions and outcomes that arise from the use of these systems, regardless of their level of automation or autonomous functioning.&rdquo;</blockquote><p class="src">Sutra 5 — Accountability, p.37</p></div><button class="btn" data-copy="“Entities that deploy AI should be responsible and remain fully accountable for the decisions and outcomes that arise from the use of these systems, regardless of their level of automation or autonomous functioning.” — RBI FREE-AI Committee Report, August 2025, p.37">Copy</button></div>
+<div class="quote"><div><blockquote>&ldquo;All other things being equal, responsible innovation should be prioritised over cautionary restraint.&rdquo;</blockquote><p class="src">Sutra 3 — Innovation over Restraint, p.36</p></div><button class="btn" data-copy="“All other things being equal, responsible innovation should be prioritised over cautionary restraint.” — RBI FREE-AI Committee Report, August 2025, p.36">Copy</button></div>
+<div class="quote"><div><blockquote>&ldquo;Understandability is fundamental to building trust and should be a core design feature, not an afterthought.&rdquo;</blockquote><p class="src">Sutra 6 — Understandable by Design, p.37</p></div><button class="btn" data-copy="“Understandability is fundamental to building trust and should be a core design feature, not an afterthought.” — RBI FREE-AI Committee Report, August 2025, p.37">Copy</button></div>
+<div class="quote"><div><blockquote>&ldquo;While AI should uphold fairness, it should not accentuate exclusion and inequity.&rdquo;</blockquote><p class="src">Sutra 4 — Fairness and Equity, p.37</p></div><button class="btn" data-copy="“While AI should uphold fairness, it should not accentuate exclusion and inequity.” — RBI FREE-AI Committee Report, August 2025, p.37">Copy</button></div>
+<div class="quote"><div><blockquote>&ldquo;Autonomous AI, even when performing simple individual tasks, can generate complex, unintended consequences if not managed well.&rdquo;</blockquote><p class="src">§4.4.49, p.56</p></div><button class="btn" data-copy="“Autonomous AI, even when performing simple individual tasks, can generate complex, unintended consequences if not managed well.” — RBI FREE-AI Committee Report, August 2025, p.56">Copy</button></div>
+<div class="quote"><div><blockquote>&ldquo;When REs employ AI technologies or models developed by third parties within their operations, this is not outsourcing, and internal governance and risk mitigation policies will apply to the RE in the ordinary course.&rdquo;</blockquote><p class="src">§3.2.3.1, p.23</p></div><button class="btn" data-copy="“When REs employ AI technologies or models developed by third parties within their operations, this is not outsourcing, and internal governance and risk mitigation policies will apply to the RE in the ordinary course.” — RBI FREE-AI Committee Report, August 2025, p.23">Copy</button></div>
+<div class="quote"><div><blockquote>&ldquo;Encouraging innovation and mitigating risks are not competing objectives, but complementary forces that must be pursued in tandem.&rdquo;</blockquote><p class="src">§4.4.2, p.39</p></div><button class="btn" data-copy="“Encouraging innovation and mitigating risks are not competing objectives, but complementary forces that must be pursued in tandem.” — RBI FREE-AI Committee Report, August 2025, p.39">Copy</button></div>
+</div></section>
+<section id="annexures"><div class="sec-head"><h2>The annexures worth knowing</h2><p class="note">pp.75&ndash;84</p></div>
+<p class="lede">Three of the six annexures are more useful than most of the chapters.</p>
+<div class="stack">
+<div class="item"><h3>Annexure IV &mdash; the seven Master Directions FREE-AI would amend<span class="pg">pp.80&ndash;81</span></h3><p>The route by which any of this becomes binding, mapped para by para. Naming these in a room is the cheapest available proof of having read the primary document.</p><ul><li><strong>Guidelines on Outsourcing of Financial Services</strong> &mdash; AI-risk clauses; an obligation on vendors <em>and their subcontractors</em> to disclose AI use</li><li><strong>Cyber Security Framework in Banks (2016)</strong> &mdash; model poisoning and adversarial attacks in risk assessment (para 5); AI incident protocols (para 14)</li><li><strong>Guidelines on Digital Lending (2022)</strong> &mdash; disclosure of AI use in credit assessment (para 5); fairness audits for algorithmic bias (para 9)</li><li><strong>Master Circular on Customer Service in Banks (2015)</strong> &mdash; awareness when interacting with AI (para 8); a process to contest AI-driven decisions (para 16)</li><li><strong>Master Direction on Fraud Risk Management (2024)</strong> &mdash; AI-driven early warning signals; regular accuracy and bias testing</li><li><strong>Master Direction on IT Governance, Risk, Controls and Assurance (2023)</strong> &mdash; access control for <em>autonomous</em> AI (para 19)</li><li><strong>Master Direction on Outsourcing of IT Services (2023)</strong> &mdash; vendor disclosure of AI use (Ch. V para 16); AI-specific risk assessment (Ch. IV)</li></ul></div>
+<div class="item"><h3>Annexure V &mdash; a board AI policy outline, section by section<span class="pg">pp.82&ndash;83</span></h3><p>Eight sections: Purpose and Scope &middot; Principles (aligned to the Sutras) &middot; Governance Structure and Roles &middot; AI Lifecycle Management &middot; Data Governance and Management &middot; Risk Management and Controls &middot; Third-Party and Vendor Management &middot; Policy Review, at least annually. Section 6 is five questions a board should be able to answer before anything goes live:</p><ul><li>Are the decisions and outputs of the AI application fair, inclusive, accurate and transparent?</li><li>Does it introduce new cybersecurity risks, or exacerbate existing ones?</li><li>Do customers have adequate recourse for outputs that could adversely affect their interests?</li><li>Does the application adequately convey to customers that they are interacting with an AI system?</li><li>Does it share or reveal confidential, personal or sensitive information in its interactions?</li></ul></div>
+<div class="item"><h3>Annexure VI &mdash; an AI incident reporting form<span class="pg">p.84</span></h3><p>Indicative, and short enough to adopt nearly as-is. Three blocks: general information (incident and detection times, submitting officer, reference ID); incident summary (use case, model used, <em>whether a third-party vendor is involved</em>, expected versus actual behaviour and how it was detected, affected stakeholders, estimated impact); and additional information (preliminary root cause, immediate response, current status).</p></div>
+</div></section>
+<section id="gaps"><div class="sec-head"><h2>What it doesn&rsquo;t do</h2><p class="note">Read against the rest of the field</p></div>
+<div class="stack">
+<div class="item gap"><h3>It addresses autonomous AI &mdash; but stops well short of agentic governance</h3><p>Recommendation 16 and &sect;4.4.49 require safeguards, SOPs, explicitly defined autonomous-task boundaries and human oversight for medium- and high-risk uses before deploying autonomous AI, and hold the RE liable for autonomous outcomes. What is absent: any staged-autonomy ladder, any agent-to-agent controls &mdash; despite A2A and MCP both appearing in the report&rsquo;s own list of abbreviations &mdash; any multi-agent treatment, and any containment or kill-switch language. The one systemic agentic risk it names is AI-driven collusion (&sect;2.2.7, p.12).</p></div>
+<div class="item gap"><h3>Nothing tests for wrongful exclusion</h3><p>Sutra 4 says AI &ldquo;should not accentuate exclusion and inequity&rdquo; (p.37), and Recommendation 3 proposes tying incentives to &ldquo;incremental inclusion of new-to-credit customers&rdquo; (p.43). But no recommendation converts either into a test, a control or an artifact. Every governance artifact in the framework constrains AI against wrongful <em>inclusion</em> &mdash; bias, mis-selling, harm. None detects a model quietly narrowing who gets served.</p></div>
+<div class="item gap"><h3>Everything short-term was due a year ago</h3><p>Recommendations 1, 2, 9, 23 and 25 were marked short term as of August 2025 &mdash; the data infrastructure, the innovation sandbox, the AI Standing Committee, the AI inventory and sector repository, and the disclosure framework. Whether RBI acted on any of them, and whether any of Annexure IV&rsquo;s seven Master Directions has actually been amended, is the real test of whether FREE-AI is live or shelved. Neither has been checked.</p></div>
+</div></section>
+<footer>
+<p><strong>Provenance.</strong> Every claim on this page is taken from the primary PDF, read in full on 21 August 2026. Page numbers are the report&rsquo;s printed page numbers; the PDF page is the printed page plus nine. Source: <a href="https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF" target="_blank" rel="noopener">the FREE-AI Committee Report PDF on rbi.org.in</a>.</p>
+<p><strong>Standing caveat.</strong> FREE-AI is a committee&rsquo;s recommendations to the Governor of the Reserve Bank of India, dated 13 August 2025. It is not a regulation, a direction or a circular, and none of it binds any regulated entity unless and until RBI issues it separately.</p>
+</footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+<script>
+(function(){
+  var toast=document.getElementById('toast'),t;
+  function flash(msg){toast.textContent=msg;toast.classList.add('on');clearTimeout(t);t=setTimeout(function(){toast.classList.remove('on')},1400);}
+  function copy(text,btn){
+    var done=function(){flash('Copied to clipboard');if(btn){var o=btn.textContent;btn.textContent='Copied';btn.classList.add('done');setTimeout(function(){btn.textContent=o;btn.classList.remove('done')},1400);}};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback(text,done)});}
+    else{fallback(text,done);}
+  }
+  function fallback(text,done){
+    try{var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done();}
+    catch(e){flash('Press Ctrl+C to copy');}
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-copy]');
+    if(b){copy(b.getAttribute('data-copy'),b);}
+  });
+
+  var rows=Array.prototype.slice.call(document.querySelectorAll('tbody tr'));
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var q=document.getElementById('q'), count=document.getElementById('count');
+  var mode='all';
+  function apply(){
+    var term=(q.value||'').trim().toLowerCase(), shown=0;
+    rows.forEach(function(r){
+      var okMode = mode==='all'
+        || (mode==='short' && r.getAttribute('data-horizon')==='short')
+        || (mode===r.getAttribute('data-frame'));
+      var okTerm = !term || r.getAttribute('data-blob').indexOf(term)>-1;
+      var vis = okMode && okTerm;
+      r.classList.toggle('hide', !vis);
+      if(vis) shown++;
+    });
+    var label = shown===26 ? 'Showing all 26 recommendations.'
+      : 'Showing ' + shown + ' of 26 recommendations.';
+    count.textContent = shown===0 ? 'No recommendations match that filter.' : label;
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      mode=c.getAttribute('data-filter');
+      chips.forEach(function(x){x.setAttribute('aria-pressed', String(x===c));});
+      apply();
+    });
+  });
+  q.addEventListener('input', apply);
+  apply();
+})();
+</script>
+</body>
+</html>
